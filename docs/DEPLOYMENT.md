@@ -22,6 +22,7 @@ SYSTEM_PROMPT=<cybersecurity-only-system-prompt>
 ```
 
 The deployed backend must be able to reach both MongoDB Atlas and the Ollama host. Add the backend's outbound IP to the Atlas network access list, or use an appropriate Atlas network policy.
+The production frontend origin above is allowed by the backend. Set `FRONTEND_URL` to a comma-separated list if additional frontend origins need access.
 
 ## Demo login
 
@@ -39,7 +40,7 @@ Email:    demo@securechat.local
 Password: SecureChatDemo2026!
 ```
 
-The command is safe to run repeatedly; it does not overwrite an existing user.
+The command is safe to run repeatedly; for an existing demo user it updates the name and password to the configured values.
 Set `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD`, and `DEMO_USER_NAME` in `backend/.env`
 before running the command if you need different credentials. The demo password must
 be at least 12 characters long.
