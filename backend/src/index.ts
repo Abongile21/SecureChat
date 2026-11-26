@@ -23,7 +23,8 @@ if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
 
 const app: Express = express();
 const DEFAULT_PORT = Number(process.env.PORT) || 5000;
-const allowedFrontendOrigins = [
+const allowedFrontendOrigins: Array<string | RegExp> = [
+  /^https:\/\/securechat-frontend-[a-z0-9-]+-abongiles-projects\.vercel\.app$/,
   ...new Set([
     'https://securechat-frontend-app.vercel.app',
     ...(process.env.FRONTEND_URL || 'http://localhost:3000')
