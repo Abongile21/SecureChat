@@ -16,16 +16,21 @@ const seedDemoUser = async (): Promise<void> => {
 
   await getDatabase();
   const existingUser = await User.findByEmail(email);
+  const passwordHash = await bcrypt.hash(password, 12);
 
   if (existingUser) {
-    console.log(`Demo user already exists: ${email}`);
+    await User.update(existingUser.id, {
+      name,
+      password_hash: passwordHash,
+    });
+    console.log(`Demo user updated: ${email}`);
     return;
   }
 
   await User.create({
     email,
     name,
-    password_hash: await bcrypt.hash(password, 12),
+    password_hash: passwordHash,
   });
 
   console.log(`Demo user created: ${email}`);

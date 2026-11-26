@@ -12,7 +12,7 @@ PORT=5000
 MONGODB_URI=mongodb+srv://abonyakatya_db_user:<db_password>@cluster0.0noe5mo.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
 MONGODB_DB_NAME=securechat_db
 JWT_SECRET=<long-random-secret>
-FRONTEND_URL=https://your-frontend.example
+FRONTEND_URL=https://securechat-frontend-app.vercel.app
 OPENAI_API_BASE=https://openrouter.ai/api/v1
 OPENAI_API_KEY=<server-side-openrouter-key>
 OPENAI_MODEL_NAME=meta-llama/llama-3.1-8b-instruct:free
